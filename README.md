@@ -1,7 +1,7 @@
 <!--
   GitHub profile README (shown at the top of github.com/LukastGeorge).
-  Step 1: content only. Step 2 adds daily stats cards (workflow), step 3 adds generated SVG header, About card and
-  tech stack. Keep the numbers in sync with the project READMEs and the resume.
+  Stats cards: rebuilt nightly by .github/workflows/profile.yml (output branch). Step 3 will add a generated SVG
+  header, About card and tech stack. Keep the numbers in sync with the project READMEs and the resume.
 -->
 
 <div align="center">
@@ -60,6 +60,30 @@ and pipelines that **fail the build instead of trusting good intentions**.
 | **DevOps** | Docker · Kubernetes · Helm · Nginx · GitHub Actions · Linux |
 | **DevSecOps** | Semgrep · CodeQL · Gitleaks · Trivy · OWASP ZAP · cosign · SBOM |
 | **Testing & observability** | JUnit 5 · Testcontainers · Playwright · k6 · Prometheus · Grafana |
+
+## 📊 GitHub stats
+
+<!--
+  Cards are rebuilt every night by .github/workflows/profile.yml and published to the `output` branch.
+  <picture> serves the dark or light version to match the viewer's GitHub theme.
+-->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/stats-dark.svg" />
+    <img src="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/stats-light.svg" height="165" align="top" alt="GitHub stats: stars, commits, pull requests, issues and rank" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/langs-dark.svg" />
+    <img src="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/langs-light.svg" height="165" align="top" alt="Most used languages" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/LukastGeorge/LukastGeorge/output/snake-light.svg" width="100%" alt="Contribution graph being eaten by a snake" />
+  </picture>
+</p>
 
 ## 📫 Connect
 
