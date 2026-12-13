@@ -1,0 +1,154 @@
+# Rebuilds the stats, top-languages and contribution-snake cards every night and publishes them to the `output`
+# branch, which the README links to. Keeps `main` free of bot commits.
+#
+# Security:
+# - Every action is pinned by commit SHA (a tag can be moved, a SHA cannot).
+# - Two jobs: the third-party card generators run in `cards` with a read-only token; only `publish`, which runs no
+#   third-party code, can write to the repository.
+# - A card that fails to build is left out, so yesterday's version stays published instead of an error card.
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "30 16 * * *" # 23:30 in Ho Chi Minh City, so the day's contributions are in
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/profile.yml" # any branch: test the generators; only main publishes
+
+permissions: {} # nothing by default; each job asks for what it needs
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      # Card colours match the portfolio (lukastgeorge.github.io): green accent, GitHub light/dark backgrounds.
+      LIGHT: title_color=1f6f5c&icon_color=1f6f5c&text_color=1c1d1f&bg_color=ffffff&hide_border=true
+      DARK: title_color=5fc4a5&icon_color=5fc4a5&text_color=e6edf3&bg_color=0d1117&hide_border=true
+    steps:
+      - name: Stats card (light)
+        id: stats_light
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&${{ env.LIGHT }}
+          path: cards/stats-light.svg
+          fail_on_error: "true"
+
+      - name: Stats card (dark)
+        id: stats_dark
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&${{ env.DARK }}
+          path: cards/stats-dark.svg
+          fail_on_error: "true"
+
+      - name: Top languages card (light)
+        id: langs_light
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.LIGHT }}
+          path: cards/langs-light.svg
+          fail_on_error: "true"
+
+      - name: Top languages card (dark)
+        id: langs_dark
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.DARK }}
+          path: cards/langs-dark.svg
+          fail_on_error: "true"
+
+      - name: Contribution snake (light and dark)
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            cards/snake-light.svg?palette=github-light&color_snake=#1f6f5c
+            cards/snake-dark.svg?palette=github-dark&color_snake=#5fc4a5
+
+      - name: Report cards that did not refresh
+        if: always()
+        env:
+          RESULTS: >-
+            stats=${{ steps.stats_light.outcome }}/${{ steps.stats_dark.outcome }}
+            top-langs=${{ steps.langs_light.outcome }}/${{ steps.langs_dark.outcome }}
+            snake=${{ steps.snake.outcome }}
+        run: |
+          failed=""
+          for r in $RESULTS; do
+            [ "${r#*=}" = "success/success" ] || [ "${r#*=}" = "success" ] || failed="$failed ${r%%=*}"
+          done
+          ls -l cards/ || true
+          if [ -n "$failed" ]; then
+            echo "::warning::Not refreshed, yesterday's version stays published:$failed"
+            echo "Not refreshed (yesterday's version stays published):$failed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "All cards refreshed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the new cards
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cards
+          path: cards/
+          if-no-files-found: warn
+          retention-days: 3
+
+  publish:
+    needs: cards
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push to the output branch
+    steps:
+      - name: Check out (keeps the token for the push below)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the new cards
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cards
+          path: ${{ runner.temp }}/new
+
+      - name: Publish to the output branch
+        env:
+          NEW: ${{ runner.temp }}/new
+          OLD: ${{ runner.temp }}/old
+        run: |
+          # Start from the cards already published, so a card that failed today keeps yesterday's version.
+          mkdir -p "$OLD"
+          if git fetch --depth=1 origin output; then
+            git archive FETCH_HEAD | tar -x -C "$OLD"
+          fi
+
+          # One orphan commit, force-pushed: the branch never accumulates a year of SVG history.
+          git switch --orphan output
+          cp "$OLD"/*.svg . 2>/dev/null || true
+          cp "$NEW"/*.svg . 2>/dev/null || true
+          if ! ls ./*.svg >/dev/null 2>&1; then
+            echo "::error::No card to publish"; exit 1
+          fi
+
+          git add ./*.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Profile cards $(date -u +%Y-%m-%d)"
+          git push --force origin output
