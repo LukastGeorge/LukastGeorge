@@ -26,13 +26,13 @@
 <!-- Every step of the run above, with the place where anyone can check it. -->
 | Step | Result | Evidence |
 |---|---|---|
-| ✅ `checkout` | Software Engineering, Gia Dinh University, 2024–2028 | [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) |
-| ✅ `build` | Two Spring Boot services, designed before coded | [ShiftGrab](https://github.com/LukastGeorge/shiftgrab) · [GuardGate](https://github.com/LukastGeorge/guardgate) · [ADRs](https://github.com/LukastGeorge/shiftgrab/tree/main/docs/adr) |
-| ✅ `test` | 277 tests, 97% backend line coverage gated in CI | [ShiftGrab backend CI](https://github.com/LukastGeorge/shiftgrab/actions/workflows/ci-backend.yml) |
-| ✅ `load-test` | 1,000 users, 50 slots, 0 overbooked; 503 errors 138 → 0 | [k6 flash-sale report](https://github.com/LukastGeorge/shiftgrab/blob/main/load-tests/results/02-tuning.md) |
-| ✅ `scan` | Semgrep, Gitleaks, Trivy and OWASP ZAP fail the build | [GuardGate pipeline](https://github.com/LukastGeorge/guardgate#cicd-pipeline) · [OWASP Top 10 mapping](https://github.com/LukastGeorge/guardgate#owasp-top-10-2021-mapping) |
-| ✅ `sign` | Images signed keyless with cosign, SBOM attested, staging deploys the verified digest | [GuardGate SECURITY.md](https://github.com/LukastGeorge/guardgate/blob/main/SECURITY.md) |
-| ⏳ `deploy` | Waiting for approval: a Backend Java or DevSecOps internship | [Approve the deploy job ↓](#-approve-the-deploy-job) |
+| `checkout` | ✅ Software Engineering, Gia Dinh University, 2024–2028 | [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) |
+| `build` | ✅ Two Spring Boot services, designed before coded | [ShiftGrab](https://github.com/LukastGeorge/shiftgrab) · [GuardGate](https://github.com/LukastGeorge/guardgate) · [ADRs](https://github.com/LukastGeorge/shiftgrab/tree/main/docs/adr) |
+| `test` | ✅ 277 tests, 97% backend line coverage gated in CI | [ShiftGrab backend CI](https://github.com/LukastGeorge/shiftgrab/actions/workflows/ci-backend.yml) |
+| `load-test` | ✅ 1,000 users, 50 slots, 0 overbooked; 503 errors 138 → 0 | [k6 flash-sale report](https://github.com/LukastGeorge/shiftgrab/blob/main/load-tests/results/02-tuning.md) |
+| `scan` | ✅ Semgrep, Gitleaks, Trivy and OWASP ZAP fail the build | [GuardGate pipeline](https://github.com/LukastGeorge/guardgate#cicd-pipeline) · [OWASP Top 10 mapping](https://github.com/LukastGeorge/guardgate#owasp-top-10-2021-mapping) |
+| `sign` | ✅ Images signed keyless with cosign, SBOM attested, staging deploys the verified digest | [GuardGate SECURITY.md](https://github.com/LukastGeorge/guardgate/blob/main/SECURITY.md) |
+| `deploy` | ⏳ Waiting for approval: a Backend Java or DevSecOps internship | [Approve the deploy job ↓](#-approve-the-deploy-job) |
 
 ## 📜 Logs
 
