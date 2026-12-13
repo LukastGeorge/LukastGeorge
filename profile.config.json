@@ -67,65 +67,157 @@
     {
       "group": "Backend",
       "items": [
-        "Java",
-        "Spring Boot",
-        "Spring Security",
-        "Spring Cloud Gateway",
-        "Spring Data JPA",
-        "REST",
-        "WebSocket"
+        {
+          "name": "Java",
+          "icon": "openjdk"
+        },
+        {
+          "name": "Spring Boot",
+          "icon": "springboot"
+        },
+        {
+          "name": "Spring Security",
+          "icon": "springsecurity"
+        },
+        {
+          "name": "Spring Cloud Gateway",
+          "icon": "spring"
+        },
+        {
+          "name": "Spring Data JPA",
+          "icon": "spring"
+        },
+        {
+          "name": "REST"
+        },
+        {
+          "name": "WebSocket"
+        }
       ]
     },
     {
       "group": "Data",
       "items": [
-        "PostgreSQL",
-        "Redis",
-        "Flyway"
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "Redis",
+          "icon": "redis"
+        },
+        {
+          "name": "Flyway",
+          "icon": "flyway"
+        }
       ]
     },
     {
       "group": "Security",
       "items": [
-        "OAuth2 / OIDC",
-        "JWT",
-        "Keycloak",
-        "OWASP Top 10"
+        {
+          "name": "OAuth2 / OIDC",
+          "icon": "openid"
+        },
+        {
+          "name": "JWT",
+          "icon": "jsonwebtokens"
+        },
+        {
+          "name": "Keycloak",
+          "icon": "keycloak"
+        },
+        {
+          "name": "OWASP Top 10",
+          "icon": "owasp"
+        }
       ]
     },
     {
       "group": "DevOps",
       "items": [
-        "Docker",
-        "Kubernetes",
-        "Helm",
-        "Nginx",
-        "GitHub Actions",
-        "Linux"
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "Kubernetes",
+          "icon": "kubernetes"
+        },
+        {
+          "name": "Helm",
+          "icon": "helm"
+        },
+        {
+          "name": "Nginx",
+          "icon": "nginx"
+        },
+        {
+          "name": "GitHub Actions",
+          "icon": "githubactions"
+        },
+        {
+          "name": "Linux",
+          "icon": "linux"
+        }
       ]
     },
     {
       "group": "DevSecOps",
       "items": [
-        "Semgrep",
-        "CodeQL",
-        "Gitleaks",
-        "Trivy",
-        "OWASP ZAP",
-        "cosign",
-        "SBOM"
+        {
+          "name": "Semgrep"
+        },
+        {
+          "name": "CodeQL",
+          "icon": "github"
+        },
+        {
+          "name": "Gitleaks"
+        },
+        {
+          "name": "Trivy",
+          "icon": "trivy"
+        },
+        {
+          "name": "OWASP ZAP",
+          "icon": "zap"
+        },
+        {
+          "name": "cosign"
+        },
+        {
+          "name": "SBOM"
+        }
       ]
     },
     {
       "group": "Testing",
       "items": [
-        "JUnit 5",
-        "Testcontainers",
-        "Playwright",
-        "k6",
-        "Prometheus",
-        "Grafana"
+        {
+          "name": "JUnit 5",
+          "icon": "junit5"
+        },
+        {
+          "name": "Testcontainers"
+        },
+        {
+          "name": "Playwright"
+        },
+        {
+          "name": "k6",
+          "icon": "k6"
+        },
+        {
+          "name": "Prometheus",
+          "icon": "prometheus"
+        },
+        {
+          "name": "Grafana",
+          "icon": "grafana"
+        }
       ]
     }
-  ]
+  ],
+  "stack_note": "icon = a Simple Icons slug (icons/simple-icons.json, refreshed by scripts/vendor-icons.mjs); items without one get a generic glyph."
 }
