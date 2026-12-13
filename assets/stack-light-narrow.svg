@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="568" viewBox="0 0 560 568" role="img" aria-label="Tech stack. Backend: Java, Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket. Data: PostgreSQL, Redis, Flyway. Security: OAuth2 / OIDC, JWT, Keycloak, OWASP Top 10. DevOps: Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux. DevSecOps: Semgrep, CodeQL, Gitleaks, Trivy, OWASP ZAP, cosign, SBOM. Testing: JUnit 5, Testcontainers, Playwright, k6, Prometheus, Grafana">
+<title>Tech stack. Backend: Java, Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket. Data: PostgreSQL, Redis, Flyway. Security: OAuth2 / OIDC, JWT, Keycloak, OWASP Top 10. DevOps: Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux. DevSecOps: Semgrep, CodeQL, Gitleaks, Trivy, OWASP ZAP, cosign, SBOM. Testing: JUnit 5, Testcontainers, Playwright, k6, Prometheus, Grafana</title>
+<style>
+  .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+  .static { display: none; }
+  @media (prefers-reduced-motion: reduce) { .anim { display: none; } .static { display: inline; } }
+</style>
+<rect x="0.5" y="0.5" width="559" height="567" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="sans" x="24" y="38" font-size="14" font-weight="700" fill="#1f6f5c">Backend</text>
+<rect x="24" y="48" width="52.24" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="66" font-size="13" fill="#1f2328">Java</text>
+<rect x="84.24" y="48" width="108.66" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="94.24" y="66" font-size="13" fill="#1f2328">Spring Boot</text>
+<rect x="200.9" y="48" width="140.9" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="210.9" y="66" font-size="13" fill="#1f2328">Spring Security</text>
+<rect x="349.8" y="48" width="181.2" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="359.8" y="66" font-size="13" fill="#1f2328">Spring Cloud Gateway</text>
+<rect x="24" y="82" width="140.9" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="100" font-size="13" fill="#1f2328">Spring Data JPA</text>
+<rect x="172.9" y="82" width="52.24" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="182.9" y="100" font-size="13" fill="#1f2328">REST</text>
+<rect x="233.14" y="82" width="92.54" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="243.14" y="100" font-size="13" fill="#1f2328">WebSocket</text>
+<text class="sans" x="24" y="138" font-size="14" font-weight="700" fill="#1f6f5c">Data</text>
+<rect x="24" y="148" width="100.6" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="166" font-size="13" fill="#1f2328">PostgreSQL</text>
+<rect x="132.6" y="148" width="60.3" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="142.6" y="166" font-size="13" fill="#1f2328">Redis</text>
+<rect x="200.9" y="148" width="68.36" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="210.9" y="166" font-size="13" fill="#1f2328">Flyway</text>
+<text class="sans" x="24" y="204" font-size="14" font-weight="700" fill="#1f6f5c">Security</text>
+<rect x="24" y="214" width="124.78" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="232" font-size="13" fill="#1f2328">OAuth2 / OIDC</text>
+<rect x="156.78" y="214" width="44.18" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="166.78" y="232" font-size="13" fill="#1f2328">JWT</text>
+<rect x="208.96" y="214" width="84.48" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="218.96" y="232" font-size="13" fill="#1f2328">Keycloak</text>
+<rect x="301.44" y="214" width="116.72" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="311.44" y="232" font-size="13" fill="#1f2328">OWASP Top 10</text>
+<text class="sans" x="24" y="270" font-size="14" font-weight="700" fill="#1f6f5c">DevOps</text>
+<rect x="24" y="280" width="68.36" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="298" font-size="13" fill="#1f2328">Docker</text>
+<rect x="100.36" y="280" width="100.6" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="110.36" y="298" font-size="13" fill="#1f2328">Kubernetes</text>
+<rect x="208.96" y="280" width="52.24" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="218.96" y="298" font-size="13" fill="#1f2328">Helm</text>
+<rect x="269.2" y="280" width="60.3" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="279.2" y="298" font-size="13" fill="#1f2328">Nginx</text>
+<rect x="337.5" y="280" width="132.84" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="347.5" y="298" font-size="13" fill="#1f2328">GitHub Actions</text>
+<rect x="24" y="314" width="60.3" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="332" font-size="13" fill="#1f2328">Linux</text>
+<text class="sans" x="24" y="370" font-size="14" font-weight="700" fill="#1f6f5c">DevSecOps</text>
+<rect x="24" y="380" width="76.42" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="398" font-size="13" fill="#1f2328">Semgrep</text>
+<rect x="108.42" y="380" width="68.36" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="118.42" y="398" font-size="13" fill="#1f2328">CodeQL</text>
+<rect x="184.78" y="380" width="84.48" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="194.78" y="398" font-size="13" fill="#1f2328">Gitleaks</text>
+<rect x="277.26" y="380" width="60.3" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="287.26" y="398" font-size="13" fill="#1f2328">Trivy</text>
+<rect x="345.56" y="380" width="92.54" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="355.56" y="398" font-size="13" fill="#1f2328">OWASP ZAP</text>
+<rect x="446.1" y="380" width="68.36" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="456.1" y="398" font-size="13" fill="#1f2328">cosign</text>
+<rect x="24" y="414" width="52.24" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="432" font-size="13" fill="#1f2328">SBOM</text>
+<text class="sans" x="24" y="470" font-size="14" font-weight="700" fill="#1f6f5c">Testing</text>
+<rect x="24" y="480" width="76.42" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="498" font-size="13" fill="#1f2328">JUnit 5</text>
+<rect x="108.42" y="480" width="132.84" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="118.42" y="498" font-size="13" fill="#1f2328">Testcontainers</text>
+<rect x="249.26" y="480" width="100.6" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="259.26" y="498" font-size="13" fill="#1f2328">Playwright</text>
+<rect x="357.86" y="480" width="36.12" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="367.86" y="498" font-size="13" fill="#1f2328">k6</text>
+<rect x="401.98" y="480" width="100.6" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="411.98" y="498" font-size="13" fill="#1f2328">Prometheus</text>
+<rect x="24" y="514" width="76.42" height="26" rx="6" fill="#e1efe9"/>
+<text class="mono" x="34" y="532" font-size="13" fill="#1f2328">Grafana</text>
+
+</svg>
