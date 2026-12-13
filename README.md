@@ -1,0 +1,71 @@
+<!--
+  GitHub profile README (shown at the top of github.com/LukastGeorge).
+  Step 1: content only. Step 2 adds daily stats cards (workflow), step 3 adds generated SVG header, About card and
+  tech stack. Keep the numbers in sync with the project READMEs and the resume.
+-->
+
+<div align="center">
+
+# Nguyễn Duy Trường
+
+**Backend Java & DevSecOps** · Software Engineering student at Gia Dinh University (GDU)
+
+I build backend services that stay **correct under contention**,
+and pipelines that **fail the build instead of trusting good intentions**.
+
+[Portfolio](https://lukastgeorge.github.io) · [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/truong-nguyen-8101703b9/)
+
+</div>
+
+## 👨‍💻 About me
+
+- 🎯 Looking for a **Backend Java** or **DevOps / DevSecOps** internship
+- 📍 Ho Chi Minh City, Vietnam · graduating 2028
+- 🧭 How I work: decide on paper first (ADRs), measure before changing, prove every claim with a test or a CI gate
+
+## 🚀 Featured projects
+
+<!-- Text, not images: a table of text wraps on a phone, a table of images shrinks to nothing. -->
+<table>
+  <tr>
+    <th align="left">Project</th>
+    <th align="left">What it shows</th>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/LukastGeorge/shiftgrab"><b>ShiftGrab</b></a><br><sub>Java 21 · Spring Boot 4 · PostgreSQL · Redis · Keycloak · Docker</sub></td>
+    <td>
+      Shift claiming as a flash sale: <b>1,000 users race for 50 slots, zero overbooking</b>, on two instances.<br>
+      Three layers against overbooking (Redis lock, conditional <code>UPDATE</code>, database constraints);
+      <b>503 errors 138 → 0</b> after measured tuning; <b>277 tests</b>, 97% backend coverage gated in CI.
+    </td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/LukastGeorge/guardgate"><b>GuardGate</b></a><br><sub>Java 21 · Spring Cloud Gateway · Redis · Kubernetes · Helm</sub></td>
+    <td>
+      API gateway and auth service, <b>secure by default</b>: JWT (RS256) with refresh-token
+      <b>reuse detection</b>, brute-force lockout, spoof-proof rate limits.<br>
+      A pipeline that <b>fails the build</b> on Semgrep, Gitleaks, Trivy and ZAP, then <b>signs images with cosign</b>
+      and deploys exactly the verified digest to Kubernetes.
+    </td>
+  </tr>
+</table>
+
+## 🛠️ Tech stack
+
+| | |
+|---|---|
+| **Backend** | Java · Spring Boot · Spring Security · Spring Cloud Gateway · Spring Data JPA · REST · WebSocket |
+| **Data** | PostgreSQL · Redis · Flyway |
+| **Security** | OAuth2 / OIDC · JWT · Keycloak · OWASP Top 10 |
+| **DevOps** | Docker · Kubernetes · Helm · Nginx · GitHub Actions · Linux |
+| **DevSecOps** | Semgrep · CodeQL · Gitleaks · Trivy · OWASP ZAP · cosign · SBOM |
+| **Testing & observability** | JUnit 5 · Testcontainers · Playwright · k6 · Prometheus · Grafana |
+
+## 📫 Connect
+
+<p align="center">
+  <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1f6f5c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/"><img src="https://img.shields.io/badge/LinkedIn-1f6f5c?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMyAyLjA2IDIuMDYgMCAwIDEgMCA0LjEzek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjczdjIwLjU0QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzNWMS43M0MyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn" /></a>
+  <a href="mailto:truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1f6f5c?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://lukastgeorge.github.io/cv/resume.pdf"><img src="https://img.shields.io/badge/Resume-1f6f5c?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
+</p>
