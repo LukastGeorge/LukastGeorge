@@ -3,7 +3,7 @@
 //   node scripts/build-profile.mjs
 //
 // Output (assets/), each in a light and a dark version:
-//   header-*.svg               name, subtitle, typing line, CI pipeline
+//   run-*.svg / -narrow        the profile drawn as a CI run: name, then one step per claim (narrow version for phones)
 //   about-*.svg / -narrow      terminal-style About card (narrow version for phones)
 //   stack-*.svg / -narrow      tech stack grouped as chips (narrow version for phones)
 //
@@ -21,8 +21,8 @@ const OUT = join(ROOT, 'assets');
 
 // Same palette as the portfolio (navy blue accent) on GitHub's own light and dark backgrounds.
 const THEMES = {
-  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1e3a8a', soft: '#e0e7ff' },
-  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#93c5fd', soft: '#1e2a4a' },
+  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1e3a8a', soft: '#e0e7ff', wait: '#9a6700' },
+  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#93c5fd', soft: '#1e2a4a', wait: '#d29922' },
 };
 const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
@@ -63,82 +63,111 @@ function wrap(text, maxChars) {
   return lines;
 }
 
-// ---------- header: name, subtitle, typing line, pipeline ----------
+// ---------- run banner: the profile drawn as a CI run summary ----------
 
-// Typing effect with SMIL (CSS cannot type character by character): each line has a clip rectangle whose width
-// grows one character at a time during its slot of the cycle, and a cursor that follows the last character.
-function typing(lines, x, y, size, t) {
-  const charW = size * MONO_W;
-  const SLOT = 4.5; // seconds per line
-  const TYPE = 0.45; // share of the slot spent typing; the rest holds the full line
-  const total = SLOT * lines.length;
-  let defs = '';
-  let body = '';
+// Status icons, centred on (cx, cy).
+const icon = {
+  queued: (cx, cy, t) => `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="2 3"/>`,
+  running: (cx, cy, t) => `<g><circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${t.border}" stroke-width="2"/>
+<path d="M${cx} ${cy - 8} A8 8 0 0 1 ${cx + 8} ${cy}" fill="none" stroke="${t.wait}" stroke-width="2" stroke-linecap="round">
+  <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="0.8s" repeatCount="indefinite"/>
+</path></g>`,
+  passed: (cx, cy, t) => `<g><circle cx="${cx}" cy="${cy}" r="9" fill="${t.accent}"/>
+<path d="M${cx - 4} ${cy} l3 3 l5.5 -6" fill="none" stroke="${t.plate}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  waiting: (cx, cy, t, pulse) => `<g>${pulse ? `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="${t.wait}" stroke-width="1.5">
+  <animate attributeName="r" values="9;16" dur="1.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite"/>
+</circle>` : ''}<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="${t.wait}" stroke-width="2"/>
+<path d="M${cx} ${cy - 4.5} V${cy} l3.5 2.5" fill="none" stroke="${t.wait}" stroke-width="1.8" stroke-linecap="round"/></g>`,
+};
 
-  lines.forEach((line, i) => {
-    const chars = [...line].length;
-    const start = (i * SLOT) / total;
-    const end = ((i + 1) * SLOT) / total;
-    const times = [];
-    const widths = [];
-    const shown = [];
-    const push = (time, w, on) => { times.push(r(time * 1e4) / 1e4); widths.push(r(w)); shown.push(on); };
+// Shows `content` from `begin` seconds on (and hides it again at `end`, if given). Plays once per page view.
+const during = (content, begin, end) => `<g opacity="0">
+  <set attributeName="opacity" to="1" begin="${begin}s" fill="freeze"/>${end === undefined ? '' : `
+  <set attributeName="opacity" to="0" begin="${end}s" fill="freeze"/>`}
+${content}</g>`;
 
-    if (start > 0) push(0, 0, 0);
-    for (let k = 0; k <= chars; k++) push(start + ((end - start) * TYPE * k) / chars, k * charW, 1);
-    if (end < 1) push(end, 0, 0);
-    push(1, end < 1 ? 0 : chars * charW, end < 1 ? 0 : 1);
+function run(t, width) {
+  const narrow = width < 700;
+  const { steps } = cfg.run;
+  const pad = narrow ? 20 : 32;
+  const nameSize = narrow ? 30 : 44;
+  const size = narrow ? 13 : 15;
+  const nameColX = pad + 30;
+  const detailX = nameColX + (narrow ? 0 : 118);
+  const maxChars = Math.floor((width - detailX - pad) / (size * MONO_W));
+  const lineH = Math.round(size * 1.55);
 
-    const keyTimes = times.join(';');
-    defs += `<clipPath id="type${i}"><rect x="${x}" y="${y - size}" height="${size * 1.4}" width="0">
-  <animate attributeName="width" dur="${total}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${keyTimes}" values="${widths.join(';')}"/>
-</rect></clipPath>\n`;
-    body += `<text class="mono anim" x="${x}" y="${y}" font-size="${size}" fill="${t.accent}" clip-path="url(#type${i})">${esc(line)}</text>
-<rect class="anim" x="${x}" y="${y - size * 0.85}" width="${r(size * 0.55)}" height="${size}" fill="${t.accent}" opacity="0">
-  <animate attributeName="x" dur="${total}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${keyTimes}" values="${widths.map((w) => r(x + w + 2)).join(';')}"/>
-  <animate attributeName="opacity" dur="${total}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${keyTimes}" values="${shown.join(';')}"/>
-</rect>\n`;
+  // Vertical layout: name, subtitle, dashed rule, then the step rows (on phones the detail goes under the name).
+  const titleY = (narrow ? 50 : 58) + nameSize;
+  const subtitleY = titleY + (narrow ? 26 : 32);
+  const ruleY = subtitleY + 18;
+  let y = ruleY + (narrow ? 30 : 34);
+  const rows = steps.map((step) => {
+    const lines = wrap(step.detail, maxChars);
+    const row = { ...step, y, lines };
+    y += (narrow ? lineH : 0) + lines.length * lineH + (narrow ? 12 : 10);
+    return row;
   });
+  const footerY = y + 14;
+  const H = footerY + 40;
 
-  // Reduced motion: the first line, fully written, no cursor.
-  body += `<text class="mono static" x="${x}" y="${y}" font-size="${size}" fill="${t.accent}">${esc(lines[0])}</text>\n`;
-  return { defs, body };
-}
+  // Timeline: each step runs for STEP seconds after the previous one.
+  const START = 0.5;
+  const STEP = 0.45;
+  const doneAt = (i) => r(START + STEP * (i + 1));
 
-function pipeline(steps, x, y, t) {
-  const size = 14;
-  const h = 30;
-  let cx = x;
-  let out = '';
-  steps.forEach((step, i) => {
-    const label = `✓ ${step}`;
-    const w = monoWidth(label, size) + 24;
-    out += `<rect x="${r(cx)}" y="${y}" width="${r(w)}" height="${h}" rx="15" fill="${t.soft}" stroke="${t.accent}" stroke-width="1"/>
-<text class="mono" x="${r(cx + 12)}" y="${y + 20}" font-size="${size}" fill="${t.text}">${esc(label)}</text>\n`;
-    cx += w;
-    if (i < steps.length - 1) {
-      out += `<path d="M${r(cx + 6)} ${y + h / 2} h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>\n`;
-      cx += 30;
+  const topBar = `<rect x="0.5" y="0.5" width="${width - 1}" height="${H - 1}" rx="14" fill="${t.plate}" stroke="${t.border}"/>
+<path d="M0.5 44 H${width - 0.5}" stroke="${t.border}"/>
+<g transform="translate(${pad} 14)"><circle cx="8" cy="8" r="7" fill="none" stroke="${t.muted}" stroke-width="1.5"/><path d="M8 4 v4 l3 2" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round"/></g>
+<text class="mono" x="${pad + 24}" y="27" font-size="13" fill="${t.muted}">${esc(cfg.run.workflow)} · Run #${cfg.run.number}</text>
+${narrow ? '' : `<rect x="${r(pad + 24 + monoWidth(`${cfg.run.workflow} · Run #${cfg.run.number}`, 13) + 10)}" y="13" width="${r(monoWidth(cfg.run.branch, 12) + 16)}" height="20" rx="10" fill="${t.soft}"/>
+<text class="mono" x="${r(pad + 24 + monoWidth(`${cfg.run.workflow} · Run #${cfg.run.number}`, 13) + 18)}" y="27" font-size="12" fill="${t.accent}">${esc(cfg.run.branch)}</text>`}`;
+
+  const title = `<text class="sans" x="${pad}" y="${titleY}" font-size="${nameSize}" font-weight="700" fill="${t.text}">${esc(cfg.name)}</text>
+<text class="mono" x="${pad + 2}" y="${subtitleY}" font-size="${narrow ? 13 : 16}" fill="${t.muted}">${esc(cfg.subtitle)}</text>`;
+
+  // One step row, either in its final state (static) or animated from queued to passed / waiting.
+  const stepRow = (row, i, animated) => {
+    const cy = row.y - size * 0.35;
+    const final = row.pending ? icon.waiting(pad + 9, cy, t, animated) : icon.passed(pad + 9, cy, t);
+    let icons = final;
+    let textOpacity = '';
+    if (animated) {
+      const runFrom = r(doneAt(i) - STEP);
+      icons = during(icon.queued(pad + 9, cy, t), 0, runFrom)
+        + during(icon.running(pad + 9, cy, t), runFrom, doneAt(i))
+        + during(final, doneAt(i));
+      textOpacity = `<animate attributeName="opacity" values="0.45;1" begin="${doneAt(i)}s" dur="0.2s" fill="freeze"/>`;
     }
-  });
-  return out;
-}
+    const detailY = narrow ? row.y + lineH : row.y;
+    const detail = row.lines.map((l, k) => `<text class="mono" x="${detailX}" y="${detailY + k * lineH}" font-size="${size}" fill="${row.pending ? t.wait : t.text}">${esc(l)}</text>`).join('\n');
+    return `${icons}
+<g${animated ? ' opacity="0.45"' : ''}>${textOpacity}
+<text class="mono" x="${nameColX}" y="${row.y}" font-size="${size}" font-weight="700" fill="${t.accent}">${esc(row.name)}</text>
+${detail}
+</g>`;
+  };
 
-function header(t) {
-  const W = 1000;
-  const H = 290;
-  const type = typing(cfg.typing, 72, 188, 20, t);
-  const body = `<defs>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${t.accent}" opacity="0.18"/></pattern>
-${type.defs}</defs>
-<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="${t.plate}" stroke="${t.border}"/>
-<rect x="560" y="1" width="439" height="${H - 2}" rx="14" fill="url(#dots)"/>
-<text class="sans" x="48" y="96" font-size="50" font-weight="700" fill="${t.text}">${esc(cfg.name)}</text>
-<text class="mono" x="50" y="136" font-size="18" fill="${t.muted}">${esc(cfg.subtitle)}</text>
-<text class="mono" x="48" y="188" font-size="20" fill="${t.muted}">&gt;</text>
-${type.body}
-${pipeline(cfg.pipeline, 48, 226, t)}`;
-  return svg(W, H, `${cfg.name}: ${cfg.subtitle}. ${cfg.typing.join('. ')}.`, body);
+  const last = doneAt(steps.length - 1);
+  const summary = (text, color) => `<text class="mono" x="${pad}" y="${footerY + 10}" font-size="${narrow ? 12 : 14}" fill="${color}">${esc(text)}</text>`;
+  const statusRight = (text, color) => narrow ? '' : `<text class="mono" x="${width - pad}" y="27" font-size="13" fill="${color}" text-anchor="end">${esc(text)}</text>`;
+
+  const animated = `<g class="anim">
+${rows.map((row, i) => stepRow(row, i, true)).join('\n')}
+${during(summary('Running…', t.muted) + statusRight('● in progress', t.wait), 0, last)}
+${during(summary(cfg.run.footer, t.text) + statusRight('✓ checks passed', t.accent), last)}
+</g>`;
+  const still = `<g class="static">
+${rows.map((row, i) => stepRow(row, i, false)).join('\n')}
+${summary(cfg.run.footer, t.text)}${statusRight('✓ checks passed', t.accent)}
+</g>`;
+
+  const separator = `<path d="M${pad} ${ruleY} H${width - pad}" stroke="${t.border}" stroke-dasharray="3 4"/>
+<path d="M${pad} ${footerY - 12} H${width - pad}" stroke="${t.border}" stroke-dasharray="3 4"/>`;
+
+  const label = `${cfg.name}, ${cfg.subtitle}. Drawn as a CI run: ${steps.map((s) => `${s.name}: ${s.detail}`).join('; ')}. ${cfg.run.footer}.`;
+  return svg(width, H, label, `${topBar}\n${title}\n${separator}\n${animated}\n${still}`);
 }
 
 // ---------- About: terminal window ----------
@@ -226,7 +255,8 @@ function stack(t, width) {
 mkdirSync(OUT, { recursive: true });
 const files = {};
 for (const [name, t] of Object.entries(THEMES)) {
-  files[`header-${name}.svg`] = header(t);
+  files[`run-${name}.svg`] = run(t, 1000);
+  files[`run-${name}-narrow.svg`] = run(t, 560);
   files[`about-${name}.svg`] = about(t, 1000);
   files[`about-${name}-narrow.svg`] = about(t, 560);
   files[`stack-${name}.svg`] = stack(t, 1000);

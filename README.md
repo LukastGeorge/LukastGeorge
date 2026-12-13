@@ -1,5 +1,6 @@
 <!--
-  GitHub profile README (shown at the top of github.com/LukastGeorge).
+  GitHub profile README (shown at the top of github.com/LukastGeorge), written as one CI run:
+  every step in the banner is a claim, and the "Jobs and evidence" table links each one to its proof.
   - assets/*.svg are generated from profile.config.json by `node scripts/build-profile.mjs`, which also writes the
     ?v= hash on each asset URL, so GitHub's image cache fetches a file again exactly when it changes.
     Edit the config, not the SVGs.
@@ -10,15 +11,30 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=943e5d6386" />
-    <img src="assets/header-light.svg?v=a9fd7356a5" width="100%" alt="Nguyễn Duy Trường: Backend Java &amp; DevSecOps, Ho Chi Minh City. Builds backend services that stay correct under contention and pipelines that fail the build." />
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/run-dark-narrow.svg?v=d965a4a6af" />
+    <source media="(max-width: 600px)" srcset="assets/run-light-narrow.svg?v=2ebc4091b5" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/run-dark.svg?v=7e6fc883d8" />
+    <img src="assets/run-light.svg?v=bb13960063" width="100%" alt="Nguyễn Duy Trường, Backend Java and DevSecOps, Ho Chi Minh City, drawn as a CI run. checkout: Software Engineering at Gia Dinh University, 2024 to 2028. build: ShiftGrab and GuardGate. test: 277 tests, 97% backend line coverage gated in CI. load-test: 1,000 users race for 50 slots, 0 overbooked. scan: Semgrep, Gitleaks, Trivy and OWASP ZAP gate the build. sign: cosign keyless, SBOM attested, deploy by digest. deploy: waiting for approval, your internship offer." />
   </picture>
 
 [Portfolio](https://lukastgeorge.github.io) · [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/truong-nguyen-8101703b9/)
 
 </div>
 
-## 👨‍💻 About me
+## ✅ Jobs and evidence
+
+<!-- Every step of the run above, with the place where anyone can check it. -->
+| Step | Result | Evidence |
+|---|---|---|
+| `checkout` | ✅ Software Engineering, Gia Dinh University, 2024–2028 | [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) |
+| `build` | ✅ Two Spring Boot services, designed before coded | [ShiftGrab](https://github.com/LukastGeorge/shiftgrab) · [GuardGate](https://github.com/LukastGeorge/guardgate) · [ADRs](https://github.com/LukastGeorge/shiftgrab/tree/main/docs/adr) |
+| `test` | ✅ 277 tests, 97% backend line coverage gated in CI | [ShiftGrab backend CI](https://github.com/LukastGeorge/shiftgrab/actions/workflows/ci-backend.yml) |
+| `load-test` | ✅ 1,000 users, 50 slots, 0 overbooked; 503 errors 138 → 0 | [k6 flash-sale report](https://github.com/LukastGeorge/shiftgrab/blob/main/load-tests/results/02-tuning.md) |
+| `scan` | ✅ Semgrep, Gitleaks, Trivy and OWASP ZAP fail the build | [GuardGate pipeline](https://github.com/LukastGeorge/guardgate#cicd-pipeline) · [OWASP Top 10 mapping](https://github.com/LukastGeorge/guardgate#owasp-top-10-2021-mapping) |
+| `sign` | ✅ Images signed keyless with cosign, SBOM attested, staging deploys the verified digest | [GuardGate SECURITY.md](https://github.com/LukastGeorge/guardgate/blob/main/SECURITY.md) |
+| `deploy` | ⏳ Waiting for approval: a Backend Java or DevSecOps internship | [Approve the deploy job ↓](#-approve-the-deploy-job) |
+
+## 📜 Logs
 
 <p align="center">
   <picture>
@@ -29,7 +45,7 @@
   </picture>
 </p>
 
-## 🚀 Featured projects
+## 📦 Artifacts
 
 <!-- Text, not images: a table of text wraps on a phone, a table of images shrinks to nothing. -->
 <table>
@@ -56,7 +72,7 @@
   </tr>
 </table>
 
-## 🛠️ Tech stack
+## 🧰 Toolchain
 
 <p align="center">
   <picture>
@@ -67,7 +83,7 @@
   </picture>
 </p>
 
-## 📊 GitHub stats
+## 📊 Metrics
 
 <!--
   Cards are rebuilt every night by .github/workflows/profile.yml and published to the `output` branch.
@@ -91,7 +107,9 @@
   </picture>
 </p>
 
-## 📫 Connect
+## 🚦 Approve the deploy job
+
+Hiring for a **Backend Java** or **DevOps / DevSecOps** internship? This job is waiting for you.
 
 <p align="center">
   <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1e3a8a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
