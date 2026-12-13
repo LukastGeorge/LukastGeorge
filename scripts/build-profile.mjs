@@ -21,8 +21,8 @@ const OUT = join(ROOT, 'assets');
 
 // Same palette as the portfolio (navy blue accent) on GitHub's own light and dark backgrounds.
 const THEMES = {
-  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1e3a8a', soft: '#e0e7ff', wait: '#9a6700' },
-  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#93c5fd', soft: '#1e2a4a', wait: '#d29922' },
+  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1e3a8a', soft: '#e0e7ff', wait: '#9a6700', logoMin: 1.6 },
+  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#93c5fd', soft: '#1e2a4a', wait: '#d29922', logoMin: 2.0 },
 };
 const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
@@ -211,7 +211,36 @@ function about(t, width) {
   return svg(width, H, `About me. ${label}`, body);
 }
 
-// ---------- tech stack: chips by group ----------
+// ---------- tech stack: chips by group, each with its logo ----------
+
+// Logos copied from Simple Icons (CC0) by scripts/vendor-icons.mjs; 24x24 viewBox, single path.
+const LOGOS = JSON.parse(readFileSync(join(ROOT, 'icons', 'simple-icons.json'), 'utf8')).icons;
+
+// WCAG contrast ratio between two #rrggbb colours.
+function contrast(a, b) {
+  const lum = (hex) => {
+    const [R, G, B] = [0, 2, 4].map((i) => parseInt(hex.replace('#', '').slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+// The logo in its brand colour, or in the text colour when the brand colour would vanish on the chip
+// (black logos on dark chips, yellow on light ones). Items without a logo get a small generic glyph.
+function logo(slug, x, y, size, t) {
+  const icon = slug && LOGOS[slug];
+  if (!icon) {
+    const c = size / 2;
+    return `<rect x="${r(x + c - 4.5)}" y="${r(y + c - 4.5)}" width="9" height="9" rx="2" transform="rotate(45 ${r(x + c)} ${r(y + c)})" fill="none" stroke="${t.accent}" stroke-width="1.6"/>`;
+  }
+  const brand = `#${icon.hex}`;
+  // t.logoMin (contrast with the chip): 1.6 on light keeps Spring green and OpenID orange; 2.0 on dark also swaps
+  // the dim grey and dark-blue logos (Keycloak, ZAP), which are hard to see on a navy chip.
+  const fill = contrast(brand, t.soft) >= t.logoMin ? brand : t.text;
+  return `<path transform="translate(${r(x)} ${r(y)}) scale(${r(size / 24)})" fill="${fill}" d="${icon.path}"><title>${esc(icon.title)}</title></path>`;
+}
 
 function stack(t, width) {
   const narrow = width < 700;
@@ -232,13 +261,15 @@ function stack(t, width) {
     }
     let x = pad + labelW;
     for (const item of items) {
-      const w = monoWidth(item, size) + 20;
+      const iconSize = 15;
+      const w = monoWidth(item.name, size) + 20 + iconSize + 7;
       if (x + w > width - pad && x > pad + labelW) {
         x = pad + labelW;
         y += chipH + gap;
       }
       body += `<rect x="${r(x)}" y="${y}" width="${r(w)}" height="${chipH}" rx="6" fill="${t.soft}"/>
-<text class="mono" x="${r(x + 10)}" y="${y + 18}" font-size="${size}" fill="${t.text}">${esc(item)}</text>\n`;
+${logo(item.icon, x + 9, y + (chipH - iconSize) / 2, iconSize, t)}
+<text class="mono" x="${r(x + 9 + iconSize + 7)}" y="${y + 18}" font-size="${size}" fill="${t.text}">${esc(item.name)}</text>\n`;
       x += w + gap;
     }
     y += chipH + (narrow ? 16 : 12);
@@ -246,7 +277,7 @@ function stack(t, width) {
 
   const H = y + pad - 12;
   const plate = `<rect x="0.5" y="0.5" width="${width - 1}" height="${H - 1}" rx="12" fill="${t.plate}" stroke="${t.border}"/>\n`;
-  const label = cfg.stack.map(({ group, items }) => `${group}: ${items.join(', ')}`).join('. ');
+  const label = cfg.stack.map(({ group, items }) => `${group}: ${items.map((i) => i.name).join(', ')}`).join('. ');
   return svg(width, H, `Tech stack. ${label}`, plate + body);
 }
 
