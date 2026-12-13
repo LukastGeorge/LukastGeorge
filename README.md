@@ -1,17 +1,18 @@
 <!--
   GitHub profile README (shown at the top of github.com/LukastGeorge).
-  Stats cards: rebuilt nightly by .github/workflows/profile.yml (output branch). Step 3 will add a generated SVG
-  header, About card and tech stack. Keep the numbers in sync with the project READMEs and the resume.
+  - assets/*.svg are generated from profile.config.json by `node scripts/build-profile.mjs`, which also writes the
+    ?v= hash on each asset URL, so GitHub's image cache fetches a file again exactly when it changes.
+    Edit the config, not the SVGs.
+  - Stats cards: rebuilt nightly by .github/workflows/profile.yml and published to the `output` branch.
+  - <picture> picks the dark or light version to match the viewer's GitHub theme, and the narrow version on phones.
+  Keep the numbers in sync with the project READMEs and the resume.
 -->
 
 <div align="center">
-
-# Nguyễn Duy Trường
-
-**Backend Java & DevSecOps** · Software Engineering student at Gia Dinh University (GDU)
-
-I build backend services that stay **correct under contention**,
-and pipelines that **fail the build instead of trusting good intentions**.
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=975dd4a88f" />
+    <img src="assets/header-light.svg?v=cf5f731456" width="100%" alt="Nguyễn Duy Trường: Backend Java &amp; DevSecOps, Ho Chi Minh City. Builds backend services that stay correct under contention and pipelines that fail the build." />
+  </picture>
 
 [Portfolio](https://lukastgeorge.github.io) · [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/truong-nguyen-8101703b9/)
 
@@ -19,9 +20,14 @@ and pipelines that **fail the build instead of trusting good intentions**.
 
 ## 👨‍💻 About me
 
-- 🎯 Looking for a **Backend Java** or **DevOps / DevSecOps** internship
-- 📍 Ho Chi Minh City, Vietnam · graduating 2028
-- 🧭 How I work: decide on paper first (ADRs), measure before changing, prove every claim with a test or a CI gate
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/about-dark-narrow.svg?v=2fbd5d2a39" />
+    <source media="(max-width: 600px)" srcset="assets/about-light-narrow.svg?v=43fbf86052" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=581d71ec6d" />
+    <img src="assets/about-light.svg?v=47240828be" width="100%" alt="Software Engineering student at Gia Dinh University (2024 to 2028). Focus: Backend Java (Spring Boot), DevOps and DevSecOps. Looking for a Backend Java or DevSecOps internship in Ho Chi Minh City. Principles: decide on paper first, measure before changing, prove every claim. Portfolio: lukastgeorge.github.io" />
+  </picture>
+</p>
 
 ## 🚀 Featured projects
 
@@ -52,14 +58,14 @@ and pipelines that **fail the build instead of trusting good intentions**.
 
 ## 🛠️ Tech stack
 
-| | |
-|---|---|
-| **Backend** | Java · Spring Boot · Spring Security · Spring Cloud Gateway · Spring Data JPA · REST · WebSocket |
-| **Data** | PostgreSQL · Redis · Flyway |
-| **Security** | OAuth2 / OIDC · JWT · Keycloak · OWASP Top 10 |
-| **DevOps** | Docker · Kubernetes · Helm · Nginx · GitHub Actions · Linux |
-| **DevSecOps** | Semgrep · CodeQL · Gitleaks · Trivy · OWASP ZAP · cosign · SBOM |
-| **Testing & observability** | JUnit 5 · Testcontainers · Playwright · k6 · Prometheus · Grafana |
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-narrow.svg?v=f746293300" />
+    <source media="(max-width: 600px)" srcset="assets/stack-light-narrow.svg?v=fe58500ead" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=484eaa9839" />
+    <img src="assets/stack-light.svg?v=f6e8086ffe" width="100%" alt="Backend: Java, Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket. Data: PostgreSQL, Redis, Flyway. Security: OAuth2 and OIDC, JWT, Keycloak, OWASP Top 10. DevOps: Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux. DevSecOps: Semgrep, CodeQL, Gitleaks, Trivy, OWASP ZAP, cosign, SBOM. Testing: JUnit 5, Testcontainers, Playwright, k6, Prometheus, Grafana." />
+  </picture>
+</p>
 
 ## 📊 GitHub stats
 

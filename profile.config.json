@@ -1,0 +1,28 @@
+{
+  "name": "Nguyễn Duy Trường",
+  "subtitle": "Backend Java & DevSecOps · Ho Chi Minh City",
+  "typing": [
+    "Backend Java · Spring Boot · PostgreSQL · Redis",
+    "0 overbooking with 1,000 users racing for 50 slots",
+    "Pipelines that fail the build: scan → sign → deploy"
+  ],
+  "pipeline": ["build", "test", "scan", "sign", "deploy"],
+  "about": {
+    "prompt": "truong@github:~$",
+    "lines": [
+      { "cmd": "whoami", "out": "Software Engineering student @ Gia Dinh University (2024–2028)" },
+      { "cmd": "cat focus.txt", "out": "Backend Java (Spring Boot) · DevOps / DevSecOps" },
+      { "cmd": "cat looking-for.txt", "out": "Backend Java or DevSecOps internship · Ho Chi Minh City" },
+      { "cmd": "cat principles.txt", "out": "decide on paper first · measure before changing · prove every claim" },
+      { "cmd": "open portfolio", "out": "https://lukastgeorge.github.io" }
+    ]
+  },
+  "stack": [
+    { "group": "Backend", "items": ["Java", "Spring Boot", "Spring Security", "Spring Cloud Gateway", "Spring Data JPA", "REST", "WebSocket"] },
+    { "group": "Data", "items": ["PostgreSQL", "Redis", "Flyway"] },
+    { "group": "Security", "items": ["OAuth2 / OIDC", "JWT", "Keycloak", "OWASP Top 10"] },
+    { "group": "DevOps", "items": ["Docker", "Kubernetes", "Helm", "Nginx", "GitHub Actions", "Linux"] },
+    { "group": "DevSecOps", "items": ["Semgrep", "CodeQL", "Gitleaks", "Trivy", "OWASP ZAP", "cosign", "SBOM"] },
+    { "group": "Testing", "items": ["JUnit 5", "Testcontainers", "Playwright", "k6", "Prometheus", "Grafana"] }
+  ]
+}
