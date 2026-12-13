@@ -51,7 +51,7 @@
       },
       {
         "cmd": "cat looking-for.txt",
-        "out": "Backend Java or DevSecOps internship · Ho Chi Minh City"
+        "out": "Backend Java or DevOps/DevSecOps internship · Ho Chi Minh City"
       },
       {
         "cmd": "cat principles.txt",
