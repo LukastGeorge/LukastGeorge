@@ -19,10 +19,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'profile.config.json'), 'utf8'));
 const OUT = join(ROOT, 'assets');
 
-// Same palette as the portfolio (green accent) on GitHub's own light and dark backgrounds.
+// Same palette as the portfolio (navy blue accent) on GitHub's own light and dark backgrounds.
 const THEMES = {
-  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1f6f5c', soft: '#e1efe9' },
-  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#5fc4a5', soft: '#1d332c' },
+  light: { plate: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', accent: '#1e3a8a', soft: '#e0e7ff' },
+  dark: { plate: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#9198a1', accent: '#93c5fd', soft: '#1e2a4a' },
 };
 const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";

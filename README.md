@@ -10,8 +10,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=975dd4a88f" />
-    <img src="assets/header-light.svg?v=cf5f731456" width="100%" alt="Nguyễn Duy Trường: Backend Java &amp; DevSecOps, Ho Chi Minh City. Builds backend services that stay correct under contention and pipelines that fail the build." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=943e5d6386" />
+    <img src="assets/header-light.svg?v=a9fd7356a5" width="100%" alt="Nguyễn Duy Trường: Backend Java &amp; DevSecOps, Ho Chi Minh City. Builds backend services that stay correct under contention and pipelines that fail the build." />
   </picture>
 
 [Portfolio](https://lukastgeorge.github.io) · [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/truong-nguyen-8101703b9/)
@@ -22,10 +22,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/about-dark-narrow.svg?v=2fbd5d2a39" />
-    <source media="(max-width: 600px)" srcset="assets/about-light-narrow.svg?v=43fbf86052" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=581d71ec6d" />
-    <img src="assets/about-light.svg?v=47240828be" width="100%" alt="Software Engineering student at Gia Dinh University (2024 to 2028). Focus: Backend Java (Spring Boot), DevOps and DevSecOps. Looking for a Backend Java or DevSecOps internship in Ho Chi Minh City. Principles: decide on paper first, measure before changing, prove every claim. Portfolio: lukastgeorge.github.io" />
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/about-dark-narrow.svg?v=1ce30b5f2d" />
+    <source media="(max-width: 600px)" srcset="assets/about-light-narrow.svg?v=5288faaac9" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=0b264cdc18" />
+    <img src="assets/about-light.svg?v=e51c4baa25" width="100%" alt="Software Engineering student at Gia Dinh University (2024 to 2028). Focus: Backend Java (Spring Boot), DevOps and DevSecOps. Looking for a Backend Java or DevSecOps internship in Ho Chi Minh City. Principles: decide on paper first, measure before changing, prove every claim. Portfolio: lukastgeorge.github.io" />
   </picture>
 </p>
 
@@ -60,10 +60,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-narrow.svg?v=f746293300" />
-    <source media="(max-width: 600px)" srcset="assets/stack-light-narrow.svg?v=fe58500ead" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=484eaa9839" />
-    <img src="assets/stack-light.svg?v=f6e8086ffe" width="100%" alt="Backend: Java, Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket. Data: PostgreSQL, Redis, Flyway. Security: OAuth2 and OIDC, JWT, Keycloak, OWASP Top 10. DevOps: Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux. DevSecOps: Semgrep, CodeQL, Gitleaks, Trivy, OWASP ZAP, cosign, SBOM. Testing: JUnit 5, Testcontainers, Playwright, k6, Prometheus, Grafana." />
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-narrow.svg?v=1297904359" />
+    <source media="(max-width: 600px)" srcset="assets/stack-light-narrow.svg?v=431770bf28" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=1051f81287" />
+    <img src="assets/stack-light.svg?v=eaf1ec964a" width="100%" alt="Backend: Java, Spring Boot, Spring Security, Spring Cloud Gateway, Spring Data JPA, REST, WebSocket. Data: PostgreSQL, Redis, Flyway. Security: OAuth2 and OIDC, JWT, Keycloak, OWASP Top 10. DevOps: Docker, Kubernetes, Helm, Nginx, GitHub Actions, Linux. DevSecOps: Semgrep, CodeQL, Gitleaks, Trivy, OWASP ZAP, cosign, SBOM. Testing: JUnit 5, Testcontainers, Playwright, k6, Prometheus, Grafana." />
   </picture>
 </p>
 
@@ -94,8 +94,8 @@
 ## 📫 Connect
 
 <p align="center">
-  <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1f6f5c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/"><img src="https://img.shields.io/badge/LinkedIn-1f6f5c?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMyAyLjA2IDIuMDYgMCAwIDEgMCA0LjEzek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjczdjIwLjU0QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzNWMS43M0MyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn" /></a>
-  <a href="mailto:truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1f6f5c?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://lukastgeorge.github.io/cv/resume.pdf"><img src="https://img.shields.io/badge/Resume-1f6f5c?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
+  <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1e3a8a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/truong-nguyen-8101703b9/"><img src="https://img.shields.io/badge/LinkedIn-1e3a8a?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMyAyLjA2IDIuMDYgMCAwIDEgMCA0LjEzek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjczdjIwLjU0QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzNWMS43M0MyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn" /></a>
+  <a href="mailto:truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1e3a8a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://lukastgeorge.github.io/cv/resume.pdf"><img src="https://img.shields.io/badge/Resume-1e3a8a?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
 </p>
