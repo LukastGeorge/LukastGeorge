@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="592" viewBox="0 0 560 592" role="img" aria-label="Nguyễn Duy Trường, Backend Java &amp; DevSecOps · Ho Chi Minh City. Drawn as a CI run: checkout: Software Engineering @ Gia Dinh University (2024–2028); build: ShiftGrab · GuardGate: Java 21, Spring Boot, PostgreSQL, Redis; test: 277 tests · 97% backend line coverage gated in CI; load-test: 1,000 users race for 50 slots → 0 overbooked; scan: Semgrep · Gitleaks · Trivy · OWASP ZAP gate the build; sign: cosign keyless · SBOM attested · deploy by digest; deploy: waiting for approval: your internship offer. 6 passed · 1 waiting for approval.">
-<title>Nguyễn Duy Trường, Backend Java &amp; DevSecOps · Ho Chi Minh City. Drawn as a CI run: checkout: Software Engineering @ Gia Dinh University (2024–2028); build: ShiftGrab · GuardGate: Java 21, Spring Boot, PostgreSQL, Redis; test: 277 tests · 97% backend line coverage gated in CI; load-test: 1,000 users race for 50 slots → 0 overbooked; scan: Semgrep · Gitleaks · Trivy · OWASP ZAP gate the build; sign: cosign keyless · SBOM attested · deploy by digest; deploy: waiting for approval: your internship offer. 6 passed · 1 waiting for approval.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="592" viewBox="0 0 560 592" role="img" aria-label="Nguyễn Duy Trường, Backend Java &amp; DevOps/DevSecOps · Ho Chi Minh City. Drawn as a CI run: checkout: Software Engineering @ Gia Dinh University (2024–2028); build: ShiftGrab · GuardGate: Java 21, Spring Boot, PostgreSQL, Redis; test: 277 tests · 97% backend line coverage gated in CI; load-test: 1,000 users race for 50 slots → 0 overbooked; scan: Semgrep · Gitleaks · Trivy · OWASP ZAP gate the build; sign: cosign keyless · SBOM attested · deploy by digest; deploy: waiting for approval: your internship offer. 6 passed · 1 waiting for approval.">
+<title>Nguyễn Duy Trường, Backend Java &amp; DevOps/DevSecOps · Ho Chi Minh City. Drawn as a CI run: checkout: Software Engineering @ Gia Dinh University (2024–2028); build: ShiftGrab · GuardGate: Java 21, Spring Boot, PostgreSQL, Redis; test: 277 tests · 97% backend line coverage gated in CI; load-test: 1,000 users race for 50 slots → 0 overbooked; scan: Semgrep · Gitleaks · Trivy · OWASP ZAP gate the build; sign: cosign keyless · SBOM attested · deploy by digest; deploy: waiting for approval: your internship offer. 6 passed · 1 waiting for approval.</title>
 <style>
   .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
@@ -12,7 +12,7 @@
 <text class="mono" x="44" y="27" font-size="13" fill="#9198a1">profile.yml · Run #2028</text>
 
 <text class="sans" x="20" y="80" font-size="30" font-weight="700" fill="#e6edf3">Nguyễn Duy Trường</text>
-<text class="mono" x="22" y="106" font-size="13" fill="#9198a1">Backend Java &amp; DevSecOps · Ho Chi Minh City</text>
+<text class="mono" x="22" y="106" font-size="13" fill="#9198a1">Backend Java &amp; DevOps/DevSecOps · Ho Chi Minh City</text>
 <path d="M20 124 H540" stroke="#30363d" stroke-dasharray="3 4"/>
 <path d="M20 540 H540" stroke="#30363d" stroke-dasharray="3 4"/>
 <g class="anim">

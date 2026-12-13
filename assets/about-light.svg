@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="345" viewBox="0 0 1000 345" role="img" aria-label="About me. whoami: Software Engineering student @ Gia Dinh University (2024–2028). cat focus.txt: Backend Java (Spring Boot) · DevOps / DevSecOps. cat looking-for.txt: Backend Java or DevSecOps internship · Ho Chi Minh City. cat principles.txt: decide on paper first · measure before changing · prove every claim. open portfolio: https://lukastgeorge.github.io">
-<title>About me. whoami: Software Engineering student @ Gia Dinh University (2024–2028). cat focus.txt: Backend Java (Spring Boot) · DevOps / DevSecOps. cat looking-for.txt: Backend Java or DevSecOps internship · Ho Chi Minh City. cat principles.txt: decide on paper first · measure before changing · prove every claim. open portfolio: https://lukastgeorge.github.io</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="345" viewBox="0 0 1000 345" role="img" aria-label="About me. whoami: Software Engineering student @ Gia Dinh University (2024–2028). cat focus.txt: Backend Java (Spring Boot) · DevOps / DevSecOps. cat looking-for.txt: Backend Java or DevOps/DevSecOps internship · Ho Chi Minh City. cat principles.txt: decide on paper first · measure before changing · prove every claim. open portfolio: https://lukastgeorge.github.io">
+<title>About me. whoami: Software Engineering student @ Gia Dinh University (2024–2028). cat focus.txt: Backend Java (Spring Boot) · DevOps / DevSecOps. cat looking-for.txt: Backend Java or DevOps/DevSecOps internship · Ho Chi Minh City. cat principles.txt: decide on paper first · measure before changing · prove every claim. open portfolio: https://lukastgeorge.github.io</title>
 <style>
   .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
@@ -15,7 +15,7 @@
 <text class="mono" x="24" y="121" font-size="15"><tspan fill="#1e3a8a" font-weight="700">truong@github:~$</tspan> <tspan fill="#59636e">cat focus.txt</tspan></text>
 <text class="mono" x="40" y="146" font-size="15" fill="#1f2328">Backend Java (Spring Boot) · DevOps / DevSecOps</text>
 <text class="mono" x="24" y="171" font-size="15"><tspan fill="#1e3a8a" font-weight="700">truong@github:~$</tspan> <tspan fill="#59636e">cat looking-for.txt</tspan></text>
-<text class="mono" x="40" y="196" font-size="15" fill="#1f2328">Backend Java or DevSecOps internship · Ho Chi Minh City</text>
+<text class="mono" x="40" y="196" font-size="15" fill="#1f2328">Backend Java or DevOps/DevSecOps internship · Ho Chi Minh City</text>
 <text class="mono" x="24" y="221" font-size="15"><tspan fill="#1e3a8a" font-weight="700">truong@github:~$</tspan> <tspan fill="#59636e">cat principles.txt</tspan></text>
 <text class="mono" x="40" y="246" font-size="15" fill="#1f2328">decide on paper first · measure before changing · prove every claim</text>
 <text class="mono" x="24" y="271" font-size="15"><tspan fill="#1e3a8a" font-weight="700">truong@github:~$</tspan> <tspan fill="#59636e">open portfolio</tspan></text>

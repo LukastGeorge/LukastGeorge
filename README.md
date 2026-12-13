@@ -11,10 +11,10 @@
 
 <div align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/run-dark-narrow.svg?v=d965a4a6af" />
-    <source media="(max-width: 600px)" srcset="assets/run-light-narrow.svg?v=2ebc4091b5" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/run-dark.svg?v=7e6fc883d8" />
-    <img src="assets/run-light.svg?v=bb13960063" width="100%" alt="Nguyễn Duy Trường, Backend Java and DevSecOps, Ho Chi Minh City, drawn as a CI run. checkout: Software Engineering at Gia Dinh University, 2024 to 2028. build: ShiftGrab and GuardGate. test: 277 tests, 97% backend line coverage gated in CI. load-test: 1,000 users race for 50 slots, 0 overbooked. scan: Semgrep, Gitleaks, Trivy and OWASP ZAP gate the build. sign: cosign keyless, SBOM attested, deploy by digest. deploy: waiting for approval, your internship offer." />
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/run-dark-narrow.svg?v=b7e428624b" />
+    <source media="(max-width: 600px)" srcset="assets/run-light-narrow.svg?v=4907ad92aa" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/run-dark.svg?v=30255aeb6a" />
+    <img src="assets/run-light.svg?v=a9d47f87f0" width="100%" alt="Nguyễn Duy Trường, Backend Java and DevOps/DevSecOps, Ho Chi Minh City, drawn as a CI run. checkout: Software Engineering at Gia Dinh University, 2024 to 2028. build: ShiftGrab and GuardGate. test: 277 tests, 97% backend line coverage gated in CI. load-test: 1,000 users race for 50 slots, 0 overbooked. scan: Semgrep, Gitleaks, Trivy and OWASP ZAP gate the build. sign: cosign keyless, SBOM attested, deploy by digest. deploy: waiting for approval, your internship offer." />
   </picture>
 
 [Portfolio](https://lukastgeorge.github.io) · [Resume (PDF)](https://lukastgeorge.github.io/cv/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/truong-nguyen-8101703b9/)
@@ -32,16 +32,16 @@
 | `load‑test` | ✅ 1,000 users, 50 slots, 0 overbooked; 503 errors 138 → 0 | [k6 flash-sale report](https://github.com/LukastGeorge/shiftgrab/blob/main/load-tests/results/02-tuning.md) |
 | `scan` | ✅ Semgrep, Gitleaks, Trivy and OWASP ZAP fail the build | [GuardGate pipeline](https://github.com/LukastGeorge/guardgate#cicd-pipeline) · [OWASP Top 10 mapping](https://github.com/LukastGeorge/guardgate#owasp-top-10-2021-mapping) |
 | `sign` | ✅ Images signed keyless with cosign, SBOM attested, staging deploys the verified digest | [GuardGate SECURITY.md](https://github.com/LukastGeorge/guardgate/blob/main/SECURITY.md) |
-| `deploy` | ⏳ Waiting for approval: a Backend Java or DevSecOps internship | [Approve the deploy job ↓](#-approve-the-deploy-job) |
+| `deploy` | ⏳ Waiting for approval: a Backend Java or DevOps/DevSecOps internship | [Approve the deploy job ↓](#-approve-the-deploy-job) |
 
 ## 📜 Logs
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/about-dark-narrow.svg?v=1ce30b5f2d" />
-    <source media="(max-width: 600px)" srcset="assets/about-light-narrow.svg?v=5288faaac9" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=0b264cdc18" />
-    <img src="assets/about-light.svg?v=e51c4baa25" width="100%" alt="Software Engineering student at Gia Dinh University (2024 to 2028). Focus: Backend Java (Spring Boot), DevOps and DevSecOps. Looking for a Backend Java or DevSecOps internship in Ho Chi Minh City. Principles: decide on paper first, measure before changing, prove every claim. Portfolio: lukastgeorge.github.io" />
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/about-dark-narrow.svg?v=17894bbf3e" />
+    <source media="(max-width: 600px)" srcset="assets/about-light-narrow.svg?v=4feb62b544" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=80c665a3a4" />
+    <img src="assets/about-light.svg?v=241f136a43" width="100%" alt="Software Engineering student at Gia Dinh University (2024 to 2028). Focus: Backend Java (Spring Boot), DevOps and DevSecOps. Looking for a Backend Java or DevOps/DevSecOps internship in Ho Chi Minh City. Principles: decide on paper first, measure before changing, prove every claim. Portfolio: lukastgeorge.github.io" />
   </picture>
 </p>
 
