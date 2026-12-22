@@ -114,11 +114,18 @@
 Hiring for a **Backend Java** or **DevOps / DevSecOps** internship? This job is waiting for you.
 
 <p align="center">
- <p>
-  <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1e3a8a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/duy-truong-nguyen-8101703b9/"><img src="https://img.shields.io/badge/LinkedIn-1e3a8a?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NSAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4=" alt="LinkedIn" /></a>
+  <!-- Professional to personal: LinkedIn, portfolio, email and resume first, social accounts after. X is logo-only because its logo is already the letter. -->
+  <a href="https://www.linkedin.com/in/duy-truong-nguyen-8101703b9/" title="LinkedIn: in/duy-truong-nguyen-8101703b9"><img src="https://img.shields.io/badge/LinkedIn-1e3a8a?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NSAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4=" alt="LinkedIn" /></a>
+  <a href="https://lukastgeorge.github.io" title="Portfolio: lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1e3a8a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="mailto:truongnguyen150706@gmail.com" title="truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1e3a8a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://lukastgeorge.github.io/cv/resume.pdf" title="Resume (PDF)"><img src="https://img.shields.io/badge/Resume-1e3a8a?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
+  <a href="https://x.com/T0zoudz" title="X: @T0zoudz"><img src="https://img.shields.io/badge/--1e3a8a?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
   <a href="https://t.me/Nguyen_Duy_Truong" title="Telegram: @Nguyen_Duy_Truong"><img src="https://img.shields.io/badge/Telegram-1e3a8a?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
-  <a href="https://x.com/T0zoudz" title="X: @T0zoudz"><img src="https://img.shields.io/badge/X-1e3a8a?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-  <a href="mailto:truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1e3a8a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://lukastgeorge.github.io/cv/resume.pdf"><img src="https://img.shields.io/badge/Resume-1e3a8a?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
 </p>
+
+<div align="center">
+  <br />
+  <sub>Thanks for stopping by.</sub>
+  <br /><br />
+  <img src="https://komarev.com/ghpvc/?username=LukastGeorge&label=Profile%20views&color=1e3a8a&style=flat-square" alt="Profile views" />
+</div>
