@@ -115,7 +115,7 @@ Hiring for a **Backend Java** or **DevOps / DevSecOps** internship? This job is 
 
 <p align="center">
   <a href="https://lukastgeorge.github.io"><img src="https://img.shields.io/badge/Portfolio-1e3a8a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/duy-truong-nguyen-8101703b9/"><img src="https://www.linkedin.com/in/duy-truong-nguyen-8101703b9/"LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/duy-truong-nguyen-8101703b9/"><img src="https://img.shields.io/badge/linkedin-1e3a8a?style=for-the-badge&logo=readthedocs&logoColor=white"LinkedIn" /></a>
   <a href="mailto:truongnguyen150706@gmail.com"><img src="https://img.shields.io/badge/Email-1e3a8a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://lukastgeorge.github.io/cv/resume.pdf"><img src="https://img.shields.io/badge/Resume-1e3a8a?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume (PDF)" /></a>
 </p>
